@@ -6,7 +6,212 @@
         xmlns:local="clr-namespace:DroneServiceApplication"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Background="#FF181818">
+        <Label
+            x:Name="Title"
+            Content="Drone Service Application"
+            HorizontalAlignment="Center"
+            Margin="0,0,0,0"
+            VerticalAlignment="Top"
+            Foreground="White"
+            FontSize="48"
+            FontWeight="Bold"/>
+        <Grid Margin="0,80,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                x:Name="AddButton"
+                Content="Add Drone"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Foreground="#FF181818"
+                Background="#FF06B6D4"
+                FontSize="16"
+                FontWeight="Bold"
+                Width="250"
+                BorderBrush="#FF06B6D4"
+                Height="35" Click="AddButton_Click">
 
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+
+            </Button>
+
+            <!-- Search Bar -->
+            <Border
+                Grid.Column="1"
+                Background="White"
+                Height="35"
+                Width="250"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                CornerRadius="8"
+                BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="35"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="35"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Search Icon -->
+                    <Image x:Name="SearchButton"
+               Grid.Column="0"
+               Source="{StaticResource SearchIcon}"
+               Width="15"
+               Height="15"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+                    <!-- Search Text -->
+                    <TextBox x:Name="SearchTextBox"
+               Grid.Column="1"
+               FontSize="16"
+               FontWeight="Bold"
+               Background="White"
+               VerticalAlignment="Center" BorderBrush="{x:Null}"/>
+
+                    <!-- Reset Icon -->
+                    <Image x:Name="SearchResetButton"
+               Grid.Column="2"
+               Source="{StaticResource CloseIcon}"
+               Width="15"
+               Height="15"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid Margin="10,115,10,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260*"/>
+                <ColumnDefinition Width="260*"/>
+                <ColumnDefinition Width="11*"/>
+                <ColumnDefinition Width="249*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Regular Column-->
+            <Label
+                Content="Regular"
+                Foreground="White"
+                FontSize="20"
+                FontWeight="Bold"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"/>
+            <Button
+                x:Name="RegularButton"
+                Content="Next"
+                Foreground="#FF181818"
+                Background="#FF06B6D4"
+                FontSize="16"
+                FontWeight="Bold"
+                Width="100"
+                BorderBrush="#FF06B6D4"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"
+                Margin="0,40,0,0"
+                Height="35">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border
+                Background="{TemplateBinding Background}"
+                CornerRadius="8">
+                            <ContentPresenter
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            
+            <ListView
+                x:Name="RegularListView"
+                d:ItemsSource="{d:SampleData ItemCount=5}"
+                Grid.Column="0"
+                Margin="10,90,10,10">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!-- Express Column -->
+            <Label
+                Grid.Column="1"
+                Content="Express"
+                Foreground="White"
+                FontSize="20"
+                FontWeight="Bold"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"/>
+            <Button
+                Grid.Column="1"
+                x:Name="ExpressButton"
+                Content="Next"
+                Foreground="#FF181818"
+                Background="#FF06B6D4"
+                FontSize="16"
+                FontWeight="Bold"
+                Width="100"
+                BorderBrush="#FF06B6D4"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"
+                Margin="0,40,0,0"
+                Height="35">
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border
+                Background="{TemplateBinding Background}"
+                CornerRadius="8">
+                            <ContentPresenter
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <ListView
+                x:Name="ExpressListView"
+                Grid.Column="1"
+                d:ItemsSource="{d:SampleData ItemCount=5}"
+                Margin="10,90,10,10">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!-- Complete Column -->
+            <Label
+                Grid.Column="3"
+                Content="Complete"
+                Foreground="White"
+                FontSize="20"
+                FontWeight="Bold"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left"
+                Margin="69,30,0,0"/>
+            <ListBox
+                x:Name="CompleteListBox"
+                Grid.Column="2"
+                d:ItemsSource="{d:SampleData ItemCount=5}"
+                Margin="10, 90, 10, 10" Grid.ColumnSpan="2"/>
+        </Grid>
     </Grid>
 </Window>

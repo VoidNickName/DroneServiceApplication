@@ -20,5 +20,25 @@ namespace DroneServiceApplication
         {
             InitializeComponent();
         }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new AddDroneWindow
+            {
+                Owner = this // Links the dialog to the current parent window
+            };
+
+            // Code execution pauses here until the dialog closes
+            bool? result = dialog.ShowDialog();
+
+            if (result == true)
+            {
+                // User clicked OK
+            }
+            else
+            {
+                // User clicked Cancel or closed the window via the 'X' button
+            }
+        }
     }
 }
