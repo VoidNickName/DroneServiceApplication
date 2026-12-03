@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../DroneServiceApplication.UnitTest/DroneServiceApplication.UnitTest.csproj" Id="1d6fa699-905b-451b-b3ce-9b9a42e5073c" />
   <Project Path="DroneServiceApplication.csproj" />
 </Solution>
