@@ -1,18 +1,19 @@
 ﻿<Window x:Class="DroneServiceApplication.AddDroneWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Add Drone" Height="497" Width="320"
-        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#FF262626">
+        Title="Add Drone" Height="530" Width="320"
+        WindowStartupLocation="CenterOwner" Background="#FF262626" WindowStyle="ToolWindow" ResizeMode="CanMinimize" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-    <StackPanel HorizontalAlignment="Center" Width="250" Margin="0,10,0,10">
+    <StackPanel HorizontalAlignment="Center" Width="250" Margin="0,10,0,10" VerticalAlignment="Center" Height="510">
         <Label
             Content="Client Name"
             Foreground="White"
             FontSize="16"
             FontWeight="Bold"
-            HorizontalAlignment="Center"/>
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top" Margin="0,10,0,0"/>
 
-        <Border Height="35" Background="White" CornerRadius="8">
+        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox
                 Foreground="Black"
                 FontSize="16"
@@ -27,9 +28,9 @@
             Foreground="White"
             FontSize="16"
             FontWeight="Bold"
-            HorizontalAlignment="Center"/>
+            HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-        <Border Height="35" Background="White" CornerRadius="8">
+        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox
                 Foreground="Black"
                 FontSize="16"
@@ -44,9 +45,9 @@
             Foreground="White"
             FontSize="16"
             FontWeight="Bold"
-            HorizontalAlignment="Center"/>
+            HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-        <Border Height="135" Background="White" CornerRadius="8">
+        <Border Height="135" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox
                 Foreground="Black"
                 FontSize="16"
@@ -61,9 +62,9 @@
             Foreground="White"
             FontSize="16"
             FontWeight="Bold"
-            HorizontalAlignment="Center"/>
+            HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-        <Border Height="35" Background="White" CornerRadius="8">
+        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox
                 Foreground="Black"
                 FontSize="16"
@@ -73,7 +74,7 @@
                 Padding="5,0"/>
         </Border>
 
-        <Grid>
+        <Grid VerticalAlignment="Top">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -105,7 +106,7 @@
             FontSize="16"
             FontWeight="Bold"
             Margin="0,10,0,0"
-            Click="OkButton_Click">
+            Click="OkButton_Click" VerticalAlignment="Top">
             <Button.Template>
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Border
@@ -118,5 +119,11 @@
                 </ControlTemplate>
             </Button.Template>
         </Button>
+        <Label
+            Content="*All fields are required"
+            Foreground="Red"
+            FontSize="12"
+            HorizontalAlignment="Center"
+            Margin="0,10,0,0" VerticalAlignment="Top"/>
     </StackPanel>
 </Window>

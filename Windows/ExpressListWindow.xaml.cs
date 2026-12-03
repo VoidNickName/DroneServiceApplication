@@ -13,11 +13,11 @@ using System.Windows.Shapes;
 namespace DroneServiceApplication
 {
     /// <summary>
-    /// Interaction logic for SearchResultWindow.xaml
+    /// Interaction logic for ExpressListWindow.xaml
     /// </summary>
-    public partial class SearchResultWindow : Window
+    public partial class ExpressListWindow : Window
     {
-        public SearchResultWindow()
+        public ExpressListWindow()
         {
             InitializeComponent();
         }

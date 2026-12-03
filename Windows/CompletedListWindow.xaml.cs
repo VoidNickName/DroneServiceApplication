@@ -13,13 +13,18 @@ using System.Windows.Shapes;
 namespace DroneServiceApplication
 {
     /// <summary>
-    /// Interaction logic for SearchResultWindow.xaml
+    /// Interaction logic for CompletedListWindow.xaml
     /// </summary>
-    public partial class SearchResultWindow : Window
+    public partial class CompletedListWindow : Window
     {
-        public SearchResultWindow()
+        public CompletedListWindow()
         {
             InitializeComponent();
+        }
+
+        private void RemoveButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

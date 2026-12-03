@@ -12,16 +12,4 @@
     <None Remove="search.svg" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="CompletedListWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="RegularListWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="ExpressListWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
-
 </Project>
