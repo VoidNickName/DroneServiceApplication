@@ -8,7 +8,7 @@
         Title="MainWindow" Height="550" Width="1300">
     <Grid Background="#FF181818">
         <Label
-            x:Name="Title"
+            x:Name="TitleLabel"
             Content="Drone Service Application"
             HorizontalAlignment="Center"
             Margin="0,0,0,0"
@@ -67,13 +67,23 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- Search Icon -->
-                    <Image x:Name="SearchButton"
-               Grid.Column="0"
-               Source="{StaticResource SearchIcon}"
-               Width="15"
-               Height="15"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center" MouseDown="SearchButton_MouseDown"/>
+                    <Button x:Name="SearchButton"
+                        Grid.Column="0"
+                        Click="SearchButton_Click"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        ToolTip="Search"
+                        AutomationProperties.Name="Search">
+                    <Button.Template>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Image Source="{StaticResource SearchIcon}" Width="15" Height="15"/>
+                </Button>
 
                     <!-- Search Text -->
                     <TextBox x:Name="SearchTextBox"
@@ -84,14 +94,23 @@
                VerticalAlignment="Center" BorderBrush="{x:Null}" KeyDown="SearchTextBox_KeyDown"/>
 
                     <!-- Reset Icon -->
-                    <Image x:Name="SearchResetButton"
-                       Grid.Column="2"
-                       Source="{StaticResource CloseIcon}"
-                       Width="15"
-                       Height="15"
-                       HorizontalAlignment="Center"
-                       MouseDown="SearchResetButton_MouseDown"
-                       VerticalAlignment="Center"/>
+                    <Button x:Name="SearchResetButton"
+                        Grid.Column="2"
+                        Click="SearchResetButton_Click"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        ToolTip="Clear search"
+                        AutomationProperties.Name="Clear search">
+                    <Button.Template>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Image Source="{StaticResource CloseIcon}" Width="15" Height="15"/>
+                </Button>
                 </Grid>
             </Border>
         </Grid>
@@ -143,8 +162,11 @@
                 </Button.Template>
             </Button>
             
+            <!-- GUI feature: ListView displaying every Drone attribute (Service Tag, Client, Model, Problem, Cost). Criterion 8. -->
             <ListView
+
                 Grid.Column="1"
+
                 x:Name="RegularListView"
                 Margin="0,90,0,10" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="RegularListView_MouseDoubleClick">
                 <ListView.View>
@@ -153,7 +175,7 @@
                         <GridViewColumn Header="Client" DisplayMemberBinding="{Binding ClientName}"/>
                         <GridViewColumn Header="Model" DisplayMemberBinding="{Binding DroneModel}"/>
                         <GridViewColumn Header="Problem" DisplayMemberBinding="{Binding ServiceProblem}"/>
-                        <GridViewColumn Header="Cost" DisplayMemberBinding="{Binding ServiceCost}"/>
+                        <GridViewColumn Header="Cost" DisplayMemberBinding="{Binding ServiceCost, StringFormat=F2}"/>
                     </GridView>
                 </ListView.View>
             </ListView>
@@ -194,7 +216,9 @@
                 </Button.Template>
             </Button>
 
+            <!-- GUI feature: ListView displaying every Drone attribute (Service Tag, Client, Model, Problem, Cost). Criterion 9. -->
             <ListView
+
                 x:Name="ExpressListView"
                 Grid.Column="3"
                 Margin="0,90,0,10" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="ExpressListView_MouseDoubleClick">
@@ -204,7 +228,7 @@
                         <GridViewColumn Header="Client" DisplayMemberBinding="{Binding ClientName}"/>
                         <GridViewColumn Header="Model" DisplayMemberBinding="{Binding DroneModel}"/>
                         <GridViewColumn Header="Problem" DisplayMemberBinding="{Binding ServiceProblem}"/>
-                        <GridViewColumn Header="Cost" DisplayMemberBinding="{Binding ServiceCost}"/>
+                        <GridViewColumn Header="Cost" DisplayMemberBinding="{Binding ServiceCost, StringFormat=F2}"/>
                     </GridView>
                 </ListView.View>
             </ListView>
@@ -219,11 +243,12 @@
                 VerticalAlignment="Top"
                 HorizontalAlignment="Center"
                 Margin="0,30,0,0"/>
+            <!-- GUI feature: ListBox displaying the Client Name and Service Cost of finished items (DisplayText). Criterion 16. -->
             <ListBox
+
                 x:Name="CompleteListBox"
                 Grid.Column="5"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
-                ItemsSource="{Binding CompleteDrones}"
                 DisplayMemberPath="DisplayText"
                 Margin="0, 90, 0, 10" MouseDoubleClick="CompleteListBox_MouseDoubleClick"/>
         </Grid>

@@ -1,27 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace DroneServiceApplication.Windows
 {
     /// <summary>
-    /// Interaction logic for CompletedListWindow.xaml
+    /// Criterion 16: shows a finished service item and lets the user remove it from the finished list.
     /// </summary>
     public partial class CompletedListWindow : Window
     {
-        private Drone _drone;
+        private readonly Drone _drone;
 
+        /// <summary>
+        /// Displays every attribute of the finished drone.
+        /// </summary>
+        /// <param name="drone">The finished drone that was double-clicked.</param>
         public CompletedListWindow(Drone drone)
         {
             InitializeComponent();
+
             _drone = drone;
             ServiceTagLabel.Content = $"Service Tag: {_drone.ServiceTag}";
             ClientNameLabel.Content = $"Client: {_drone.ClientName}";
@@ -30,10 +25,15 @@ namespace DroneServiceApplication.Windows
             ServiceCostLabel.Content = $"Service Cost: ${_drone.ServiceCost:F2}";
         }
 
+        /// <summary>
+        /// Criterion 16: confirms removal. MainWindow then deletes the item from FinishedList and the ListBox.
+        /// Setting DialogResult closes the window.
+        /// </summary>
+        /// <param name="sender">The Remove Drone button.</param>
+        /// <param name="e">The click event data.</param>
         private void RemoveButton_Click(object sender, RoutedEventArgs e)
         {
-            // Setting DialogResult automatically closes the window
-            this.DialogResult = true;
+            DialogResult = true;
         }
     }
 }

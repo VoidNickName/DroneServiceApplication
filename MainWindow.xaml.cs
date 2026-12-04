@@ -1,43 +1,73 @@
-﻿using System.Drawing.Printing;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace DroneServiceApplication
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Main window of the Drone Service Application.
+    ///
+    /// Criteria map (Programming Criteria 1-18 and GUI features):
+    ///   1  Drone class ..................... Drone.cs
+    ///   2  FinishedList .................... Field below
+    ///   3  RegularService .................. Field below
+    ///   4  ExpressService .................. Field below
+    ///   5  AddNewItem ...................... AddDroneWindow.xaml.cs (AddNewItem), queued by AddDroneToQueue
+    ///   6  15% express surcharge ........... AddDroneWindow.xaml.cs (AddNewItem)
+    ///   7  GetServicePriority .............. AddDroneWindow.xaml.cs
+    ///   8  Regular ListView display ........ UpdateRegularQueueDisplay
+    ///   9  Express ListView display ........ UpdateExpressQueueDisplay
+    ///   10 Two-decimal cost check .......... AddDroneWindow.xaml.cs (HasMaxTwoDecimalPlaces)
+    ///   11 Service tag increment ........... Drone.GenerateNextServiceTag, called in AddNewItem
+    ///   12 Regular ListView click .......... RegularListView_MouseDoubleClick
+    ///   13 Express ListView click .......... ExpressListView_MouseDoubleClick
+    ///   14 Complete regular drone .......... RegularButton_Click, CompleteRegular
+    ///   15 Complete express drone .......... ExpressButton_Click, CompleteExpress
+    ///   16 Delete finished drone ........... CompleteListBox_MouseDoubleClick, LoadCompletedListWindow
+    ///   17 Clear textboxes ................. AddDroneWindow.xaml.cs (ClearFields)
+    ///   18 Comments and CITEMS standards ... All files
     /// </summary>
     public partial class MainWindow : Window
     {
-        Queue<Drone> RegularService = new Queue<Drone>();
+        // Criterion 3: global queue of regular service items.
+        private Queue<Drone> RegularService = new Queue<Drone>();
 
-        Queue<Drone> ExpressService = new Queue<Drone>();
+        // Criterion 4: global queue of express service items.
+        private Queue<Drone> ExpressService = new Queue<Drone>();
 
-        List<Drone> FinishedList = new List<Drone>();
+        // Criterion 2: global list of finished service items.
+        private List<Drone> FinishedList = new List<Drone>();
+
+        /// <summary>
+        /// Initialises the main window.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Criterion 5: opens the window used to enter a new service item.
+        /// The new item is queued by AddNewItem in AddDroneWindow.
+        /// </summary>
+        /// <param name="sender">The Add Drone button.</param>
+        /// <param name="e">The click event data.</param>
         private void AddDroneButton_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new Windows.AddDroneWindow
+            Windows.AddDroneWindow dialog = new Windows.AddDroneWindow
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
 
-            // Code execution pauses here until the dialog closes
-            bool? result = dialog.ShowDialog();
+            // Execution pauses here until the dialog closes.
+            dialog.ShowDialog();
         }
 
+        /// <summary>
+        /// Criterion 14: after confirmation, dequeues the regular queue, adds the drone to FinishedList
+        /// and updates the regular ListView and the finished ListBox.
+        /// </summary>
+        /// <param name="sender">The Regular Next button.</param>
+        /// <param name="e">The click event data.</param>
         private void RegularButton_Click(object sender, RoutedEventArgs e)
         {
             if (RegularService.Count == 0)
@@ -46,27 +76,30 @@ namespace DroneServiceApplication
                 return;
             }
 
-            var dialog = new Windows.CompleteDroneWindow(RegularService.First())
+            Windows.CompleteDroneWindow dialog = new Windows.CompleteDroneWindow(RegularService.Peek())
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
 
-            // Code execution pauses here until the dialog closes
             bool? result = dialog.ShowDialog();
 
             if (result == true)
             {
-                // User clicked OK
                 CompleteRegular();
                 FeedbackLabel.Content = "Regular drone completed successfully!";
             }
             else
             {
-                // User clicked Cancel or closed the window via the 'X' button
                 FeedbackLabel.Content = "Regular drone completion cancelled.";
             }
         }
 
+        /// <summary>
+        /// Criterion 15: after confirmation, dequeues the express queue, adds the drone to FinishedList
+        /// and updates the express ListView and the finished ListBox.
+        /// </summary>
+        /// <param name="sender">The Express Next button.</param>
+        /// <param name="e">The click event data.</param>
         private void ExpressButton_Click(object sender, RoutedEventArgs e)
         {
             if (ExpressService.Count == 0)
@@ -75,27 +108,30 @@ namespace DroneServiceApplication
                 return;
             }
 
-            var dialog = new Windows.CompleteDroneWindow(ExpressService.First())
+            Windows.CompleteDroneWindow dialog = new Windows.CompleteDroneWindow(ExpressService.Peek())
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
 
-            // Code execution pauses here until the dialog closes
             bool? result = dialog.ShowDialog();
 
             if (result == true)
             {
-                // User clicked OK
                 CompleteExpress();
                 FeedbackLabel.Content = "Express drone completed successfully!";
             }
             else
             {
-                // User clicked Cancel or closed the window via the 'X' button
                 FeedbackLabel.Content = "Express drone completion cancelled.";
             }
         }
 
+        /// <summary>
+        /// Criterion 12: mouse method for the regular ListView. Opens a window that displays the
+        /// Client Name and Service Problem of the selected drone in textboxes.
+        /// </summary>
+        /// <param name="sender">The regular ListView.</param>
+        /// <param name="e">The mouse event data.</param>
         private void RegularListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (RegularListView.SelectedItem is Drone drone)
@@ -104,6 +140,12 @@ namespace DroneServiceApplication
             }
         }
 
+        /// <summary>
+        /// Criterion 13: mouse method for the express ListView. Opens a window that displays the
+        /// Client Name and Service Problem of the selected drone in textboxes.
+        /// </summary>
+        /// <param name="sender">The express ListView.</param>
+        /// <param name="e">The mouse event data.</param>
         private void ExpressListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (ExpressListView.SelectedItem is Drone drone)
@@ -112,6 +154,12 @@ namespace DroneServiceApplication
             }
         }
 
+        /// <summary>
+        /// Criterion 16: double mouse click method for the finished ListBox. Opens the window
+        /// that lets the user delete the selected finished item.
+        /// </summary>
+        /// <param name="sender">The finished ListBox.</param>
+        /// <param name="e">The mouse event data.</param>
         private void CompleteListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (CompleteListBox.SelectedItem is Drone drone)
@@ -120,110 +168,162 @@ namespace DroneServiceApplication
             }
         }
 
+        /// <summary>
+        /// Criterion 5: adds a new service item to the Regular or Express queue based on its priority,
+        /// then refreshes the matching ListView (Criteria 8 and 9).
+        /// Called by AddNewItem in AddDroneWindow.
+        /// </summary>
+        /// <param name="drone">The new service item.</param>
+        /// <param name="serviceType">The priority: "regular" or "express".</param>
         public void AddDroneToQueue(Drone drone, string serviceType)
         {
             if (serviceType == "regular")
             {
                 RegularService.Enqueue(drone);
-                updateRegularQueueDisplay();
+                UpdateRegularQueueDisplay();
             }
             else if (serviceType == "express")
             {
                 ExpressService.Enqueue(drone);
-                updateExpressQueueDisplay();
+                UpdateExpressQueueDisplay();
             }
         }
 
+        /// <summary>
+        /// Criterion 14: dequeues the regular queue, adds the drone to FinishedList,
+        /// and refreshes the regular ListView and the finished ListBox.
+        /// </summary>
         public void CompleteRegular()
         {
-            Drone drone = RegularService.Dequeue(); // Remove the drone from the regular queue
+            Drone drone = RegularService.Dequeue();
             FinishedList.Add(drone);
-            updateRegularQueueDisplay();
-            updateCompleteListDisplay();
+            UpdateRegularQueueDisplay();
+            UpdateCompleteListDisplay();
         }
 
+        /// <summary>
+        /// Criterion 15: dequeues the express queue, adds the drone to FinishedList,
+        /// and refreshes the express ListView and the finished ListBox.
+        /// </summary>
         public void CompleteExpress()
         {
-            Drone drone = ExpressService.Dequeue(); // Remove the drone from the express queue
+            Drone drone = ExpressService.Dequeue();
             FinishedList.Add(drone);
-            updateExpressQueueDisplay();
-            updateCompleteListDisplay();
+            UpdateExpressQueueDisplay();
+            UpdateCompleteListDisplay();
         }
 
-        private void updateRegularQueueDisplay()
+        /// <summary>
+        /// Criterion 8: custom method that displays all the elements in the RegularService queue
+        /// in the regular ListView (columns are defined in MainWindow.xaml).
+        /// </summary>
+        private void UpdateRegularQueueDisplay()
         {
             RegularListView.Items.Clear();
-            foreach (var drone in RegularService)
+
+            foreach (Drone drone in RegularService)
             {
                 RegularListView.Items.Add(drone);
             }
         }
 
-        private void updateExpressQueueDisplay()
+        /// <summary>
+        /// Criterion 9: custom method that displays all the elements in the ExpressService queue
+        /// in the express ListView (columns are defined in MainWindow.xaml).
+        /// </summary>
+        private void UpdateExpressQueueDisplay()
         {
             ExpressListView.Items.Clear();
-            foreach (var drone in ExpressService)
+
+            foreach (Drone drone in ExpressService)
             {
                 ExpressListView.Items.Add(drone);
             }
         }
 
-        private void updateCompleteListDisplay()
+        /// <summary>
+        /// GUI feature: displays the finished items in the ListBox (Client Name and Service Cost).
+        /// Used by Criteria 14, 15 and 16 to keep the ListBox in step with FinishedList.
+        /// </summary>
+        private void UpdateCompleteListDisplay()
         {
             CompleteListBox.Items.Clear();
-            foreach (var drone in FinishedList)
+
+            foreach (Drone drone in FinishedList)
             {
                 CompleteListBox.Items.Add(drone);
             }
         }
 
+        /// <summary>
+        /// Additional feature (outside the 6.18 criteria): runs the search when Enter is pressed.
+        /// </summary>
+        /// <param name="sender">The search textbox.</param>
+        /// <param name="e">The key event data.</param>
         private void SearchTextBox_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
             {
-                string searchTerm = SearchTextBox.Text.Trim().ToLower();
-                Search(searchTerm);
+                Search(SearchTextBox.Text.Trim().ToLower());
             }
         }
-        private void SearchButton_MouseDown(object sender, MouseButtonEventArgs e)
+
+        /// <summary>
+        /// Additional feature (outside the 6.18 criteria): runs the search from the search icon button.
+        /// </summary>
+        /// <param name="sender">The search button.</param>
+        /// <param name="e">The click event data.</param>
+        private void SearchButton_Click(object sender, RoutedEventArgs e)
         {
-            string searchTerm = SearchTextBox.Text.Trim().ToLower();
-            Search(searchTerm);
+            Search(SearchTextBox.Text.Trim().ToLower());
         }
 
-        private void SearchResetButton_MouseDown(object sender, MouseButtonEventArgs e)
+        /// <summary>
+        /// Additional feature (outside the 6.18 criteria): clears the search textbox.
+        /// </summary>
+        /// <param name="sender">The reset button.</param>
+        /// <param name="e">The click event data.</param>
+        private void SearchResetButton_Click(object sender, RoutedEventArgs e)
         {
             SearchTextBox.Text = string.Empty;
         }
 
+        /// <summary>
+        /// Additional feature (outside the 6.18 criteria): finds drones in every list whose
+        /// Client Name, Drone Model or Service Problem contains the search term.
+        /// </summary>
+        /// <param name="searchTerm">The lower-case search text.</param>
         private void Search(string searchTerm)
         {
             Dictionary<Drone, string> foundDrones = new Dictionary<Drone, string>();
-            foreach(var drone in RegularService)
+
+            foreach (Drone drone in RegularService)
             {
-                if (drone.ClientName.ToLower().Contains(searchTerm) || drone.DroneModel.ToLower().Contains(searchTerm) || drone.ServiceProblem.ToLower().Contains(searchTerm))
+                if (IsMatch(drone, searchTerm))
                 {
                     foundDrones.Add(drone, "regular");
                 }
             }
-            foreach(var drone in ExpressService)
+
+            foreach (Drone drone in ExpressService)
             {
-                if (drone.ClientName.ToLower().Contains(searchTerm) || drone.DroneModel.ToLower().Contains(searchTerm) || drone.ServiceProblem.ToLower().Contains(searchTerm))
+                if (IsMatch(drone, searchTerm))
                 {
                     foundDrones.Add(drone, "express");
                 }
             }
-            foreach(var drone in FinishedList)
+
+            foreach (Drone drone in FinishedList)
             {
-                if (drone.ClientName.ToLower().Contains(searchTerm) || drone.DroneModel.ToLower().Contains(searchTerm) || drone.ServiceProblem.ToLower().Contains(searchTerm))
+                if (IsMatch(drone, searchTerm))
                 {
                     foundDrones.Add(drone, "completed");
                 }
             }
+
             if (foundDrones.Any())
             {
-                // Display the found drone's details
-                var dialog = new Windows.SearchResultWindow(foundDrones);
+                Windows.SearchResultWindow dialog = new Windows.SearchResultWindow(foundDrones);
                 dialog.Show();
                 FeedbackLabel.Content = $"{foundDrones.Count} drone(s) found matching the search criteria.";
             }
@@ -231,21 +331,40 @@ namespace DroneServiceApplication
             {
                 FeedbackLabel.Content = "No drones found matching the search criteria.";
             }
+
             SearchTextBox.Text = string.Empty;
         }
 
+        /// <summary>
+        /// Additional feature (outside the 6.18 criteria): tests whether a drone matches a search term.
+        /// </summary>
+        /// <param name="drone">The drone to test.</param>
+        /// <param name="searchTerm">The lower-case search text.</param>
+        /// <returns>True when the Client Name, Drone Model or Service Problem contains the term.</returns>
+        private static bool IsMatch(Drone drone, string searchTerm)
+        {
+            return drone.ClientName.ToLower().Contains(searchTerm)
+                || drone.DroneModel.ToLower().Contains(searchTerm)
+                || drone.ServiceProblem.ToLower().Contains(searchTerm);
+        }
+
+        /// <summary>
+        /// Criterion 12: displays the Client Name and Service Problem of a regular drone in textboxes
+        /// (RegularListWindow) and saves any edits.
+        /// </summary>
+        /// <param name="drone">The selected regular drone.</param>
         public void LoadRegularListWindow(Drone drone)
         {
-            var dialog = new Windows.RegularListWindow(drone)
+            Windows.RegularListWindow dialog = new Windows.RegularListWindow(drone)
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
+
             dialog.ShowDialog();
 
             if (dialog.DialogResult == true)
             {
-                // Update the drone in the queue
-                updateRegularQueueDisplay();
+                UpdateRegularQueueDisplay();
                 FeedbackLabel.Content = "Regular drone details updated successfully!";
             }
             else
@@ -254,17 +373,23 @@ namespace DroneServiceApplication
             }
         }
 
+        /// <summary>
+        /// Criterion 13: displays the Client Name and Service Problem of an express drone in textboxes
+        /// (ExpressListWindow) and saves any edits.
+        /// </summary>
+        /// <param name="drone">The selected express drone.</param>
         public void LoadExpressListWindow(Drone drone)
         {
-            var dialog = new Windows.ExpressListWindow(drone)
+            Windows.ExpressListWindow dialog = new Windows.ExpressListWindow(drone)
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
+
             dialog.ShowDialog();
+
             if (dialog.DialogResult == true)
             {
-                // Update the drone in the queue
-                updateExpressQueueDisplay();
+                UpdateExpressQueueDisplay();
                 FeedbackLabel.Content = "Express drone details updated successfully!";
             }
             else
@@ -273,18 +398,24 @@ namespace DroneServiceApplication
             }
         }
 
+        /// <summary>
+        /// Criterion 16: after confirmation, removes the finished drone from FinishedList
+        /// and from the finished ListBox.
+        /// </summary>
+        /// <param name="drone">The selected finished drone.</param>
         public void LoadCompletedListWindow(Drone drone)
         {
-            var dialog = new Windows.CompletedListWindow(drone)
+            Windows.CompletedListWindow dialog = new Windows.CompletedListWindow(drone)
             {
-                Owner = this // Links the dialog to the current parent window
+                Owner = this
             };
+
             dialog.ShowDialog();
+
             if (dialog.DialogResult == true)
             {
-                // Remove the drone from the complete list
                 FinishedList.Remove(drone);
-                updateCompleteListDisplay();
+                UpdateCompleteListDisplay();
                 FeedbackLabel.Content = "Completed drone removed successfully!";
             }
             else

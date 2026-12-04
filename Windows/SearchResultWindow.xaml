@@ -13,6 +13,6 @@
         SizeToContent="WidthAndHeight">
 
     <StackPanel HorizontalAlignment="Center" MinWidth="250" Margin="20,20,20,20" VerticalAlignment="Center">
-        <ListBox x:Name="SearchResultsListBox" MouseDoubleClick="SearchResultsListBox_MouseDoubleClick" d:ItemsSource="{d:SampleData ItemCount=5}"></ListBox>
+        <ListBox x:Name="SearchResultsListBox" MouseDoubleClick="SearchResultsListBox_MouseDoubleClick" d:ItemsSource="{d:SampleData ItemCount=5}" DisplayMemberPath="DisplayText"></ListBox>
     </StackPanel>
 </Window>

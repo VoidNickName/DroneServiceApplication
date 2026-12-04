@@ -1,32 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace DroneServiceApplication.Windows
 {
     /// <summary>
-    /// Interaction logic for CompleteDroneWindow.xaml
+    /// Confirmation dialog shown before a drone is dequeued and moved to the finished list
+    /// (Criteria 14 and 15).
     /// </summary>
     public partial class CompleteDroneWindow : Window
     {
+        /// <summary>
+        /// Criteria 14 and 15: shows the Client Name and Service Cost of the drone about to be completed.
+        /// </summary>
+        /// <param name="drone">The drone at the front of the queue.</param>
         public CompleteDroneWindow(Drone drone)
         {
             InitializeComponent();
             ConfirmationLabel.Text = $"Are you sure you want to complete the drone: {drone.Display()}?";
         }
 
+        /// <summary>
+        /// Confirms the completion. Setting DialogResult closes the window.
+        /// The No button uses IsCancel, which closes the window with DialogResult false.
+        /// </summary>
+        /// <param name="sender">The Yes button.</param>
+        /// <param name="e">The click event data.</param>
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
-            // Setting DialogResult automatically closes the window
-            this.DialogResult = true;
+            DialogResult = true;
         }
     }
 }

@@ -18,7 +18,8 @@
     HorizontalAlignment="Center"
     VerticalAlignment="Top" Margin="0,10,0,0"/>
 
-        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
+        <!-- GUI feature: numeric control for the Service Tag (minimum 100, maximum 900, increment 10). -->
+        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <xctk:IntegerUpDown
                 x:Name="ServiceTagNumeric"
                 Value="100"
@@ -68,7 +69,8 @@
             FontWeight="Bold"
             HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
-        <Border Height="135" Background="White" CornerRadius="8" VerticalAlignment="Top">
+        <!-- GUI feature: multi-line textbox for the Service Problem (AcceptsReturn and TextWrapping). -->
+        <Border Height="135" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox x:Name="ServiceProblemTextBox"
                 Foreground="Black"
                 FontSize="16"
@@ -94,7 +96,8 @@
                 Padding="5,0"/>
         </Border>
 
-        <Grid VerticalAlignment="Top">
+        <!-- GUI feature: Regular and Express radio buttons in the same GroupName ("ServiceType"). Read by GetServicePriority. -->
+        <Grid VerticalAlignment="Top">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -126,7 +129,7 @@
             FontSize="16"
             FontWeight="Bold"
             Margin="0,10,0,0"
-            Click="AddNewItem" VerticalAlignment="Top">
+            Click="AddNewItem" VerticalAlignment="Top" IsDefault="True">
             <Button.Template>
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Border

@@ -1,51 +1,50 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace DroneServiceApplication.Windows
 {
     /// <summary>
-    /// Interaction logic for RegularListWindow.xaml
+    /// Criterion 12: shows the Client Name and Service Problem (and the other details) of a regular queue item
+    /// in textboxes, and lets the user edit them.
     /// </summary>
     public partial class RegularListWindow : Window
     {
-        private Drone drone;
+        private readonly Drone _drone;
+
+        /// <summary>
+        /// Criterion 12: displays the Client Name and Service Problem of the selected drone in the textboxes.
+        /// </summary>
+        /// <param name="drone">The drone selected in the regular ListView.</param>
         public RegularListWindow(Drone drone)
         {
             InitializeComponent();
 
-            this.drone = drone;
+            _drone = drone;
             ClientNameTextBox.Text = drone.ClientName;
             DroneModelTextBox.Text = drone.DroneModel;
             ServiceProblemTextBox.Text = drone.ServiceProblem;
-            ServiceCostTextBox.Text = drone.ServiceCost.ToString();
+            ServiceCostTextBox.Text = drone.ServiceCost.ToString("F2");
         }
 
+        /// <summary>
+        /// Validates the edited values and saves them to the drone. Nothing is changed unless every value is valid.
+        /// Criterion 10: calls HasMaxTwoDecimalPlaces to validate the service cost.
+        /// </summary>
+        /// <param name="sender">The Edit button.</param>
+        /// <param name="e">The click event data.</param>
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
-            var clientNameTextBox = ClientNameTextBox.Text.Trim();
+            string clientName = ClientNameTextBox.Text.Trim();
+            string droneModel = DroneModelTextBox.Text.Trim();
+            string serviceProblem = ServiceProblemTextBox.Text.Trim();
+            string serviceCostText = ServiceCostTextBox.Text.Trim();
 
-            var droneModelTextBox = DroneModelTextBox.Text.Trim();
-
-            var serviceProblemTextBox = ServiceProblemTextBox.Text.Trim();
-
-            var serviceCostTextBox = ServiceCostTextBox.Text.Trim();
-
-            if (string.IsNullOrEmpty(clientNameTextBox) || string.IsNullOrEmpty(droneModelTextBox) || string.IsNullOrEmpty(serviceProblemTextBox) || string.IsNullOrEmpty(serviceCostTextBox))
+            if (string.IsNullOrEmpty(clientName) || string.IsNullOrEmpty(droneModel) || string.IsNullOrEmpty(serviceProblem) || string.IsNullOrEmpty(serviceCostText))
             {
                 FeedbackLabel.Content = "*All fields are required";
                 return;
             }
 
-            if (!double.TryParse(serviceCostTextBox, out double serviceCost))
+            if (!double.TryParse(serviceCostText, out double serviceCost))
             {
                 FeedbackLabel.Content = "*Service Cost must be a valid number";
                 return;
@@ -63,14 +62,21 @@ namespace DroneServiceApplication.Windows
                 return;
             }
 
-            drone.ClientName = clientNameTextBox;
-            drone.DroneModel = droneModelTextBox;
-            drone.ServiceProblem = serviceProblemTextBox;
-            drone.ServiceCost = serviceCost;
+            // All values are valid, so update the drone.
+            _drone.ClientName = clientName;
+            _drone.DroneModel = droneModel;
+            _drone.ServiceProblem = serviceProblem;
+            _drone.ServiceCost = serviceCost;
 
-            this.DialogResult = true; // Close the window and indicate success
+            // Setting DialogResult closes the window and signals success.
+            DialogResult = true;
         }
 
+        /// <summary>
+        /// Criterion 10: custom method that checks a service cost has no more than two decimal places.
+        /// </summary>
+        /// <param name="value">The parsed service cost.</param>
+        /// <returns>True when the value is a real number with at most two decimal places.</returns>
         private bool HasMaxTwoDecimalPlaces(double value)
         {
             if (double.IsNaN(value) || double.IsInfinity(value))
@@ -78,7 +84,7 @@ namespace DroneServiceApplication.Windows
                 return false;
             }
 
-            // Round to 2 decimal places and check if it equals the original value
+            // Round to two decimal places and compare with the original value.
             return Math.Abs(Math.Round(value, 2) - value) < 1e-9;
         }
     }
