@@ -36,17 +36,6 @@ namespace DroneServiceApplication
 
             // Code execution pauses here until the dialog closes
             bool? result = dialog.ShowDialog();
-
-            if (result == true)
-            {
-                // User clicked OK
-                FeedbackLabel.Content = "Drone added successfully!";
-            }
-            else
-            {
-                // User clicked Cancel or closed the window via the 'X' button
-                FeedbackLabel.Content = "Drone addition cancelled.";
-            }
         }
 
         private void RegularButton_Click(object sender, RoutedEventArgs e)
@@ -125,14 +114,9 @@ namespace DroneServiceApplication
 
         private void CompleteListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (CompleteListBox.SelectedItem is string droneDisplay)
+            if (CompleteListBox.SelectedItem is Drone drone)
             {
-                // Find the corresponding Drone object based on the display string
-                var drone = FinishedList.FirstOrDefault(d => d.Display() == droneDisplay);
-                if (drone != null)
-                {
-                    LoadCompletedListWindow(drone);
-                }
+                LoadCompletedListWindow(drone);
             }
         }
 
@@ -189,7 +173,7 @@ namespace DroneServiceApplication
             CompleteListBox.Items.Clear();
             foreach (var drone in FinishedList)
             {
-                CompleteListBox.Items.Add(drone.Display());
+                CompleteListBox.Items.Add(drone);
             }
         }
 

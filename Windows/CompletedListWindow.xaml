@@ -5,10 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DroneServiceApplication.Windows"
         mc:Ignorable="d"
-        Title="Completed List" Width="320"
-        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize" Background="#FF262626" WindowStyle="ToolWindow">
+        Title="Completed List"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize"
+        Background="#FF262626"
+        WindowStyle="ToolWindow"
+        SizeToContent="WidthAndHeight">
 
-    <StackPanel HorizontalAlignment="Center" Width="250" Margin="0,20,0,20">
+    <StackPanel HorizontalAlignment="Center" Width="250" Margin="20,20,20,20">
         <Label
             Name="ServiceTagLabel"
             FontSize="16"

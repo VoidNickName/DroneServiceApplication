@@ -24,6 +24,8 @@ namespace DroneServiceApplication.Windows
 
         private void AddNewItem(object sender, RoutedEventArgs e)
         {
+            var serviceTagValue = ServiceTagNumeric.Value;
+
             var clientNameTextBox = ClientNameTextBox.Text.Trim();
             
             var droneModelTextBox = DroneModelTextBox.Text.Trim();
@@ -31,6 +33,24 @@ namespace DroneServiceApplication.Windows
             var serviceProblemTextBox = ServiceProblemTextBox.Text.Trim();
             
             var serviceCostTextBox = ServiceCostTextBox.Text.Trim();
+
+            if (serviceTagValue == null)
+            {
+                FeedbackLabel.Content = "*Service Tag is required";
+                return;
+            }
+
+            if (serviceTagValue < 100 || serviceTagValue > 900)
+            {
+                FeedbackLabel.Content = "*Service Tag must be between 100 and 900";
+                return;
+            }
+
+            if (serviceTagValue % 10 != 0)
+            {
+                FeedbackLabel.Content = "*Service Tag must be a multiple of 10";
+                return;
+            }
 
             if (string.IsNullOrEmpty(clientNameTextBox) || string.IsNullOrEmpty(droneModelTextBox) || string.IsNullOrEmpty(serviceProblemTextBox) || string.IsNullOrEmpty(serviceCostTextBox))
             {
@@ -69,9 +89,19 @@ namespace DroneServiceApplication.Windows
                     {
                         serviceCost *= 1.15; // Increase service cost by 15% for express service
                     }
-                    var newDrone = new Drone(clientNameTextBox, droneModelTextBox, serviceProblemTextBox, serviceCost);
-                    mainWin.AddDroneToQueue(newDrone, serviceType);
-                    this.DialogResult = true; // Close the window after adding the drone
+                    try
+                    {
+                        var generatedServiceTag = Drone.GenerateNextServiceTag();
+                        var newDrone = new Drone(clientNameTextBox, droneModelTextBox, serviceProblemTextBox, serviceCost, generatedServiceTag);
+                        mainWin.AddDroneToQueue(newDrone, serviceType);
+                        ClearFields(sender, e);
+                        FeedbackLabel.Content = "Successfully added drone to queue.";
+                    }
+                    catch (InvalidOperationException ex)
+                    {
+                        FeedbackLabel.Content = $"*Error: {ex.Message}";
+                    }
+
                 }
                 else
                 {
@@ -105,6 +135,15 @@ namespace DroneServiceApplication.Windows
 
             // Round to 2 decimal places and check if it equals the original value
             return Math.Abs(Math.Round(value, 2) - value) < 1e-9;
+        }
+
+        private void ClearFields(object sender, RoutedEventArgs e)
+        {
+            ServiceTagNumeric.Value = 100;
+            ClientNameTextBox.Clear();
+            DroneModelTextBox.Clear();
+            ServiceProblemTextBox.Clear();
+            ServiceCostTextBox.Clear();
         }
     }
 }

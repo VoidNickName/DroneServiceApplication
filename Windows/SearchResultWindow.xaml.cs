@@ -30,24 +30,27 @@ namespace DroneServiceApplication.Windows
 
         private void SearchResultsListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (SearchResultsListBox.SelectedItem is string selectedItem) {
+            if (SearchResultsListBox.SelectedItem is Drone drone) {
                 foreach (var kvp in foundDrones)
                 {
-                    if (kvp.Key.Display() == selectedItem)
+                    if (kvp.Key == drone)
                     {
                         if (Application.Current.MainWindow is MainWindow mainWin)
                         {
                             if (kvp.Value == "regular")
                             {
                                 mainWin.LoadRegularListWindow(kvp.Key);
+                                this.Close();
                             }
                             else if (kvp.Value == "express")
                             {
                                 mainWin.LoadExpressListWindow(kvp.Key);
+                                this.Close();
                             }
                             else if (kvp.Value == "completed")
                             {
                                 mainWin.LoadCompletedListWindow(kvp.Key);
+                                this.Close();
                             }
                         }
                     }

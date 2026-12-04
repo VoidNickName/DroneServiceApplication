@@ -223,6 +223,8 @@
                 x:Name="CompleteListBox"
                 Grid.Column="5"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
+                ItemsSource="{Binding CompleteDrones}"
+                DisplayMemberPath="DisplayText"
                 Margin="0, 90, 0, 10" MouseDoubleClick="CompleteListBox_MouseDoubleClick"/>
         </Grid>
         <Label x:Name="FeedbackLabel"

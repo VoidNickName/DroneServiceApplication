@@ -5,8 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DroneServiceApplication.Windows"
         mc:Ignorable="d"
-        Title="Complete Drone" Height="200" Width="400"
-        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize" Background="#FF262626" WindowStyle="ToolWindow">
+        Title="Complete Drone"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize"
+        Background="#FF262626"
+        WindowStyle="ToolWindow"
+        SizeToContent="WidthAndHeight">
     <Grid>
         <StackPanel HorizontalAlignment="Center" Margin="0,20,0,20" VerticalAlignment="Center">
             <TextBox x:Name="ConfirmationLabel"

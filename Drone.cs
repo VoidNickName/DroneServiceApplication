@@ -14,6 +14,14 @@ namespace DroneServiceApplication
         public int ServiceTag
         {
             get { return _serviceTag; }
+            set
+            {
+                if (value < _minServiceTag || value > _maxServiceTag)
+                    throw new ArgumentOutOfRangeException(nameof(value), $"Service tag must be between {_minServiceTag} and {_maxServiceTag}.");
+                if (value % 10 != 0)
+                    throw new ArgumentException("Service tag must be a multiple of 10.", nameof(value));
+                _serviceTag = value;
+            }
         }
 
         private string? _clientName;
@@ -57,22 +65,24 @@ namespace DroneServiceApplication
             }
         }
 
-        public Drone(string clientName, string droneModel, string serviceProblem, double serviceCost)
+        public Drone(string clientName, string droneModel, string serviceProblem, double serviceCost, int serviceTag)
         {
             ClientName = clientName;
             DroneModel = droneModel;
             ServiceProblem = serviceProblem;
             ServiceCost = serviceCost;
             // Assign a unique service tag to the drone
-            _serviceTag = GenerateNextServiceTag();
+            ServiceTag = serviceTag;
         }
 
         public string Display()
         {
-            return $"{ClientName} - {ServiceCost}";
+            return $"{ClientName} - {ServiceCost:F2}";
         }
 
-        private static int GenerateNextServiceTag()
+        public string DisplayText => Display();
+
+        public static int GenerateNextServiceTag()
         {
             int nextServiceTag = Interlocked.Add(ref _currentServiceTag, 10);
 

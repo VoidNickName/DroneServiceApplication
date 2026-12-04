@@ -1,17 +1,38 @@
 ﻿<Window x:Class="DroneServiceApplication.Windows.AddDroneWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Add Drone" Height="530" Width="320"
-        WindowStartupLocation="CenterOwner" Background="#FF262626" WindowStyle="ToolWindow" ResizeMode="CanMinimize" HorizontalAlignment="Center" VerticalAlignment="Center">
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        Title="Add Drone"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF262626"
+        WindowStyle="ToolWindow"
+        ResizeMode="CanMinimize"
+        SizeToContent="WidthAndHeight">
 
-    <StackPanel HorizontalAlignment="Center" Width="250" Margin="0,10,0,10" VerticalAlignment="Center" Height="510">
+    <StackPanel HorizontalAlignment="Center" Width="250" Margin="20,0,20,0" VerticalAlignment="Center">
+        <Label
+    Content="Service Tag"
+    Foreground="White"
+    FontSize="16"
+    FontWeight="Bold"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Top" Margin="0,10,0,0"/>
+
+        <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
+            <xctk:IntegerUpDown
+                x:Name="ServiceTagNumeric"
+                Value="100"
+                Minimum="100"
+                Maximum="900"
+                Increment="10" BorderBrush="{x:Null}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+        </Border>
         <Label
             Content="Client Name"
             Foreground="White"
             FontSize="16"
             FontWeight="Bold"
             HorizontalAlignment="Center"
-            VerticalAlignment="Top" Margin="0,10,0,0"/>
+            VerticalAlignment="Top"/>
 
         <Border Height="35" Background="White" CornerRadius="8" VerticalAlignment="Top">
             <TextBox x:Name="ClientNameTextBox"
@@ -123,6 +144,6 @@
             Foreground="Red"
             FontSize="12"
             HorizontalAlignment="Center"
-            Margin="0,10,0,0" VerticalAlignment="Top"/>
+            Margin="0,10,0,10" VerticalAlignment="Top"/>
     </StackPanel>
 </Window>
