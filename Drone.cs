@@ -50,7 +50,11 @@ namespace DroneServiceApplication
         public double ServiceCost
         {
             get { return _serviceCost; }
-            set { _serviceCost = value; }
+            set {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(value), "Service cost cannot be negative.");
+                _serviceCost = Math.Round(value, 2);
+            }
         }
 
         public Drone(string clientName, string droneModel, string serviceProblem, double serviceCost)
@@ -65,7 +69,7 @@ namespace DroneServiceApplication
 
         public string Display()
         {
-            return $"{ClientName} - {ServiceProblem}";
+            return $"{ClientName} - {ServiceCost}";
         }
 
         private static int GenerateNextServiceTag()

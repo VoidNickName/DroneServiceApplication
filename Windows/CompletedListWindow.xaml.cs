@@ -10,21 +10,30 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace DroneServiceApplication
+namespace DroneServiceApplication.Windows
 {
     /// <summary>
     /// Interaction logic for CompletedListWindow.xaml
     /// </summary>
     public partial class CompletedListWindow : Window
     {
-        public CompletedListWindow()
+        private Drone _drone;
+
+        public CompletedListWindow(Drone drone)
         {
             InitializeComponent();
+            _drone = drone;
+            ServiceTagLabel.Content = $"Service Tag: {_drone.ServiceTag}";
+            ClientNameLabel.Content = $"Client: {_drone.ClientName}";
+            DroneModelLabel.Content = $"Drone Model: {_drone.DroneModel}";
+            ServiceProblemLabel.Content = $"Service Problem: {_drone.ServiceProblem}";
+            ServiceCostLabel.Content = $"Service Cost: ${_drone.ServiceCost:F2}";
         }
 
         private void RemoveButton_Click(object sender, RoutedEventArgs e)
         {
-
+            // Setting DialogResult automatically closes the window
+            this.DialogResult = true;
         }
     }
 }
